@@ -11,8 +11,7 @@ public class  ReadingFiles {
     public static void main(String[] args) throws IOException   {
         int totalCharacters = 0;
         int spaceCount = 0;
-        int totalWords = 0;
-        int wordsOnLine = 0;
+        int totalWords;
         //Creates a JFileChooser object that will open the JFileChooser Wizard GUI
         //Allows user to search for files that they want read by the program
         //Much easier for the user than typing in a file directory manually
@@ -63,14 +62,12 @@ public class  ReadingFiles {
                     //Prints the line # and the contents of the line
                     System.out.printf("\nLine%4d: %-60s ", line, rec);
                     totalCharacters = totalCharacters + rec.length();
-                    //I think this may be the dumbest possible way to account for this, but it works
                     for (int i = 1; i < rec.length(); i++) {
                         if ((rec.substring(i - 1, i)).contains(" ")) {
                             spaceCount++;
                         }
                     }
-                    wordsOnLine = spaceCount + 1;
-                }
+                } totalWords = spaceCount + line;
                 reader.close(); // must close the file to seal it and clear buffer
                 System.out.println("\n\nData file read!"); //Success message
                 System.out.println("\nData Summary");
@@ -78,8 +75,6 @@ public class  ReadingFiles {
                 System.out.println("The amount of characters is " + totalCharacters);
                 System.out.println("The amount of spaces is " + spaceCount);
                 System.out.println("The amount of words is " + totalWords);
-                System.out.println(wordsOnLine);
-
 
                  /*
                     This is where the program stops displaying the read file to the user
